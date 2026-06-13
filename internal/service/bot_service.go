@@ -13,19 +13,18 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/user/kanban-saas/pkg/model"
-	"github.com/user/kanban-saas/services/bot/internal/repository"
 )
 
 type BotService struct {
-	linkedAccountRepo *repository.LinkedAccountRepository
-	sessionRepo       *repository.ChatSessionRepository
+	linkedAccountRepo LinkedAccountRepository
+	sessionRepo       ChatSessionRepository
 	supportServiceURL string
 	httpClient        *http.Client
 }
 
 func NewBotService(
-	linkedAccountRepo *repository.LinkedAccountRepository,
-	sessionRepo *repository.ChatSessionRepository,
+	linkedAccountRepo LinkedAccountRepository,
+	sessionRepo ChatSessionRepository,
 	supportServiceURL string,
 ) *BotService {
 	return &BotService{
